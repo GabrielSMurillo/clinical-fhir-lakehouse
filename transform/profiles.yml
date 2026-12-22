@@ -1,0 +1,9 @@
+clinical_fhir:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('LAKEHOUSE_DB', 'build/lakehouse.duckdb') }}"
+      threads: 4
+      settings:
+        TimeZone: UTC

@@ -1,0 +1,43 @@
+version: 2
+
+unit_tests:
+  - name: encounter_times_are_converted_to_utc
+    model: silver_encounters
+    given:
+      - input: ref('bronze_encounter')
+        format: sql
+        rows: |
+          select
+              'e1' as resource_id,
+              'Encounter' as resource_type,
+              '{"subject": {"reference": "Patient/p1"}, "class": {"code": "EMER"},
+                "type": [{"text": "Emergency treatment (procedure)"}],
+                "period": {"start": "2024-01-01T23:30:00-05:00", "end": "2024-01-02T00:30:00-05:00"}}'::json as raw
+    expect:
+      rows:
+        - patient_id: p1
+          class_name: Emergency
+          encounter_type: Emergency treatment
+          started_at: 2024-01-02 04:30:00
+          ended_at: 2024-01-02 05:30:00
+
+  - name: medication_name_comes_from_either_form
+    model: silver_medications
+    given:
+      - input: ref('bronze_medication_request')
+        format: sql
+        rows: |
+          select 'inline' as resource_id, 'MedicationRequest' as resource_type,
+              '{"medicationCodeableConcept": {"coding": [{"code": "1", "display": "Drug A"}]}}'::json as raw
+          union all
+          select 'referenced', 'MedicationRequest',
+              '{"medicationReference": {"reference": "Medication/m1"}}'::json
+      - input: ref('bronze_medication')
+        format: sql
+        rows: |
+          select 'm1' as resource_id, 'Medication' as resource_type,
+              '{"code": {"coding": [{"code": "2", "display": "Drug B"}]}}'::json as raw
+    expect:
+      rows:
+        - {medication_request_id: inline, rxnorm_code: "1", medication_name: Drug A}
+        - {medication_request_id: referenced, rxnorm_code: "2", medication_name: Drug B}
