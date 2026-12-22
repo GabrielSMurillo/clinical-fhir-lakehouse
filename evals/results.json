@@ -1,0 +1,746 @@
+{
+  "summary": {
+    "all": {
+      "questions": 40,
+      "bm25": {
+        "recall_at_5": 0.645,
+        "mrr_at_10": 0.638
+      },
+      "dense": {
+        "recall_at_5": 0.735,
+        "mrr_at_10": 0.758
+      },
+      "hybrid": {
+        "recall_at_5": 0.761,
+        "mrr_at_10": 0.788
+      }
+    },
+    "keyword": {
+      "questions": 14,
+      "bm25": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "dense": {
+        "recall_at_5": 0.821,
+        "mrr_at_10": 0.83
+      },
+      "hybrid": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 0.964
+      }
+    },
+    "paraphrase": {
+      "questions": 16,
+      "bm25": {
+        "recall_at_5": 0.321,
+        "mrr_at_10": 0.266
+      },
+      "dense": {
+        "recall_at_5": 0.685,
+        "mrr_at_10": 0.719
+      },
+      "hybrid": {
+        "recall_at_5": 0.627,
+        "mrr_at_10": 0.648
+      }
+    },
+    "combined": {
+      "questions": 10,
+      "bm25": {
+        "recall_at_5": 0.667,
+        "mrr_at_10": 0.728
+      },
+      "dense": {
+        "recall_at_5": 0.692,
+        "mrr_at_10": 0.72
+      },
+      "hybrid": {
+        "recall_at_5": 0.642,
+        "mrr_at_10": 0.764
+      }
+    }
+  },
+  "details": [
+    {
+      "kind": "keyword",
+      "question": "gout",
+      "relevant": 2,
+      "bm25": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "dense": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "hybrid": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      }
+    },
+    {
+      "kind": "keyword",
+      "question": "osteoarthritis of the knee",
+      "relevant": 3,
+      "bm25": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "dense": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "hybrid": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      }
+    },
+    {
+      "kind": "keyword",
+      "question": "patient with atopic dermatitis",
+      "relevant": 5,
+      "bm25": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "dense": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "hybrid": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      }
+    },
+    {
+      "kind": "keyword",
+      "question": "seizure disorder",
+      "relevant": 4,
+      "bm25": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "dense": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "hybrid": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      }
+    },
+    {
+      "kind": "keyword",
+      "question": "acute pulmonary embolism",
+      "relevant": 2,
+      "bm25": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "dense": {
+        "recall_at_5": 0.5,
+        "mrr_at_10": 0.5
+      },
+      "hybrid": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      }
+    },
+    {
+      "kind": "keyword",
+      "question": "mitral valve regurgitation",
+      "relevant": 3,
+      "bm25": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "dense": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "hybrid": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      }
+    },
+    {
+      "kind": "keyword",
+      "question": "fracture of clavicle",
+      "relevant": 4,
+      "bm25": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "dense": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "hybrid": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      }
+    },
+    {
+      "kind": "keyword",
+      "question": "whiplash injury to neck",
+      "relevant": 3,
+      "bm25": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "dense": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "hybrid": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      }
+    },
+    {
+      "kind": "keyword",
+      "question": "contact dermatitis",
+      "relevant": 3,
+      "bm25": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "dense": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "hybrid": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      }
+    },
+    {
+      "kind": "keyword",
+      "question": "warfarin prescription",
+      "relevant": 2,
+      "bm25": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "dense": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "hybrid": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      }
+    },
+    {
+      "kind": "keyword",
+      "question": "prasugrel",
+      "relevant": 4,
+      "bm25": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "dense": {
+        "recall_at_5": 0.0,
+        "mrr_at_10": 0.125
+      },
+      "hybrid": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      }
+    },
+    {
+      "kind": "keyword",
+      "question": "carbamazepine order",
+      "relevant": 2,
+      "bm25": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "dense": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "hybrid": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      }
+    },
+    {
+      "kind": "keyword",
+      "question": "baricitinib",
+      "relevant": 2,
+      "bm25": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "dense": {
+        "recall_at_5": 0.0,
+        "mrr_at_10": 0.0
+      },
+      "hybrid": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 0.5
+      }
+    },
+    {
+      "kind": "keyword",
+      "question": "losartan 50 mg",
+      "relevant": 2,
+      "bm25": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "dense": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "hybrid": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      }
+    },
+    {
+      "kind": "paraphrase",
+      "question": "broken collarbone",
+      "relevant": 4,
+      "bm25": {
+        "recall_at_5": 0.0,
+        "mrr_at_10": 0.0
+      },
+      "dense": {
+        "recall_at_5": 0.75,
+        "mrr_at_10": 1.0
+      },
+      "hybrid": {
+        "recall_at_5": 0.75,
+        "mrr_at_10": 1.0
+      }
+    },
+    {
+      "kind": "paraphrase",
+      "question": "broken jaw",
+      "relevant": 3,
+      "bm25": {
+        "recall_at_5": 0.0,
+        "mrr_at_10": 0.0
+      },
+      "dense": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "hybrid": {
+        "recall_at_5": 0.6667,
+        "mrr_at_10": 0.25
+      }
+    },
+    {
+      "kind": "paraphrase",
+      "question": "twisted ankle",
+      "relevant": 5,
+      "bm25": {
+        "recall_at_5": 0.8,
+        "mrr_at_10": 0.5
+      },
+      "dense": {
+        "recall_at_5": 0.6,
+        "mrr_at_10": 1.0
+      },
+      "hybrid": {
+        "recall_at_5": 0.6,
+        "mrr_at_10": 0.5
+      }
+    },
+    {
+      "kind": "paraphrase",
+      "question": "blood clot in the lung",
+      "relevant": 2,
+      "bm25": {
+        "recall_at_5": 0.0,
+        "mrr_at_10": 0.0
+      },
+      "dense": {
+        "recall_at_5": 0.0,
+        "mrr_at_10": 0.0
+      },
+      "hybrid": {
+        "recall_at_5": 0.0,
+        "mrr_at_10": 0.0
+      }
+    },
+    {
+      "kind": "paraphrase",
+      "question": "stroke",
+      "relevant": 1,
+      "bm25": {
+        "recall_at_5": 0.0,
+        "mrr_at_10": 0.0
+      },
+      "dense": {
+        "recall_at_5": 0.0,
+        "mrr_at_10": 0.0
+      },
+      "hybrid": {
+        "recall_at_5": 0.0,
+        "mrr_at_10": 0.0
+      }
+    },
+    {
+      "kind": "paraphrase",
+      "question": "dementia with memory loss",
+      "relevant": 1,
+      "bm25": {
+        "recall_at_5": 0.0,
+        "mrr_at_10": 0.0
+      },
+      "dense": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 0.5
+      },
+      "hybrid": {
+        "recall_at_5": 0.0,
+        "mrr_at_10": 0.125
+      }
+    },
+    {
+      "kind": "paraphrase",
+      "question": "eczema",
+      "relevant": 5,
+      "bm25": {
+        "recall_at_5": 0.0,
+        "mrr_at_10": 0.0
+      },
+      "dense": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "hybrid": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      }
+    },
+    {
+      "kind": "paraphrase",
+      "question": "someone who was shot",
+      "relevant": 2,
+      "bm25": {
+        "recall_at_5": 0.0,
+        "mrr_at_10": 0.0
+      },
+      "dense": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "hybrid": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      }
+    },
+    {
+      "kind": "paraphrase",
+      "question": "panic attacks",
+      "relevant": 5,
+      "bm25": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "dense": {
+        "recall_at_5": 0.2,
+        "mrr_at_10": 1.0
+      },
+      "hybrid": {
+        "recall_at_5": 0.6,
+        "mrr_at_10": 1.0
+      }
+    },
+    {
+      "kind": "paraphrase",
+      "question": "worn-out knee joint",
+      "relevant": 3,
+      "bm25": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 0.5
+      },
+      "dense": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 0.5
+      },
+      "hybrid": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 0.5
+      }
+    },
+    {
+      "kind": "paraphrase",
+      "question": "hay fever",
+      "relevant": 4,
+      "bm25": {
+        "recall_at_5": 0.0,
+        "mrr_at_10": 0.0
+      },
+      "dense": {
+        "recall_at_5": 0.75,
+        "mrr_at_10": 1.0
+      },
+      "hybrid": {
+        "recall_at_5": 0.75,
+        "mrr_at_10": 1.0
+      }
+    },
+    {
+      "kind": "paraphrase",
+      "question": "torn shoulder tendon",
+      "relevant": 3,
+      "bm25": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "dense": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "hybrid": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      }
+    },
+    {
+      "kind": "paraphrase",
+      "question": "leaky heart valve",
+      "relevant": 3,
+      "bm25": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "dense": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 0.5
+      },
+      "hybrid": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      }
+    },
+    {
+      "kind": "paraphrase",
+      "question": "curved spine in a teenager",
+      "relevant": 4,
+      "bm25": {
+        "recall_at_5": 0.0,
+        "mrr_at_10": 0.0
+      },
+      "dense": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "hybrid": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      }
+    },
+    {
+      "kind": "paraphrase",
+      "question": "waiting for a new kidney",
+      "relevant": 3,
+      "bm25": {
+        "recall_at_5": 0.3333,
+        "mrr_at_10": 0.25
+      },
+      "dense": {
+        "recall_at_5": 0.6667,
+        "mrr_at_10": 1.0
+      },
+      "hybrid": {
+        "recall_at_5": 0.6667,
+        "mrr_at_10": 1.0
+      }
+    },
+    {
+      "kind": "paraphrase",
+      "question": "blood poisoning",
+      "relevant": 5,
+      "bm25": {
+        "recall_at_5": 0.0,
+        "mrr_at_10": 0.0
+      },
+      "dense": {
+        "recall_at_5": 0.0,
+        "mrr_at_10": 0.0
+      },
+      "hybrid": {
+        "recall_at_5": 0.0,
+        "mrr_at_10": 0.0
+      }
+    },
+    {
+      "kind": "combined",
+      "question": "emergency visit for a concussion in 2022",
+      "relevant": 2,
+      "bm25": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "dense": {
+        "recall_at_5": 0.5,
+        "mrr_at_10": 1.0
+      },
+      "hybrid": {
+        "recall_at_5": 0.5,
+        "mrr_at_10": 1.0
+      }
+    },
+    {
+      "kind": "combined",
+      "question": "emergency visit for asthma",
+      "relevant": 2,
+      "bm25": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "dense": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "hybrid": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      }
+    },
+    {
+      "kind": "combined",
+      "question": "baby under one year old with otitis media",
+      "relevant": 2,
+      "bm25": {
+        "recall_at_5": 0.0,
+        "mrr_at_10": 0.1111
+      },
+      "dense": {
+        "recall_at_5": 0.5,
+        "mrr_at_10": 0.2
+      },
+      "hybrid": {
+        "recall_at_5": 0.0,
+        "mrr_at_10": 0.1429
+      }
+    },
+    {
+      "kind": "combined",
+      "question": "man with a urinary tract infection in 2024",
+      "relevant": 2,
+      "bm25": {
+        "recall_at_5": 0.0,
+        "mrr_at_10": 0.1667
+      },
+      "dense": {
+        "recall_at_5": 0.5,
+        "mrr_at_10": 0.5
+      },
+      "hybrid": {
+        "recall_at_5": 0.5,
+        "mrr_at_10": 0.5
+      }
+    },
+    {
+      "kind": "combined",
+      "question": "acute bronchitis in 2021",
+      "relevant": 4,
+      "bm25": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "dense": {
+        "recall_at_5": 0.75,
+        "mrr_at_10": 1.0
+      },
+      "hybrid": {
+        "recall_at_5": 0.75,
+        "mrr_at_10": 1.0
+      }
+    },
+    {
+      "kind": "combined",
+      "question": "woman with sleep apnea",
+      "relevant": 3,
+      "bm25": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "dense": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "hybrid": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      }
+    },
+    {
+      "kind": "combined",
+      "question": "strep throat treated with penicillin in 2022",
+      "relevant": 2,
+      "bm25": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "dense": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 0.5
+      },
+      "hybrid": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      }
+    },
+    {
+      "kind": "combined",
+      "question": "inpatient admission for a heart attack",
+      "relevant": 3,
+      "bm25": {
+        "recall_at_5": 0.0,
+        "mrr_at_10": 0.0
+      },
+      "dense": {
+        "recall_at_5": 0.0,
+        "mrr_at_10": 0.0
+      },
+      "hybrid": {
+        "recall_at_5": 0.0,
+        "mrr_at_10": 0.0
+      }
+    },
+    {
+      "kind": "combined",
+      "question": "childhood asthma in 2021",
+      "relevant": 3,
+      "bm25": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "dense": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "hybrid": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      }
+    },
+    {
+      "kind": "combined",
+      "question": "woman with ischemic heart disease in 2023",
+      "relevant": 3,
+      "bm25": {
+        "recall_at_5": 0.6667,
+        "mrr_at_10": 1.0
+      },
+      "dense": {
+        "recall_at_5": 0.6667,
+        "mrr_at_10": 1.0
+      },
+      "hybrid": {
+        "recall_at_5": 0.6667,
+        "mrr_at_10": 1.0
+      }
+    }
+  ]
+}
