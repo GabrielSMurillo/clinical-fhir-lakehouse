@@ -1,0 +1,16 @@
+.tools/
+.venv/
+build/
+.models/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.duckdb
+*.duckdb.wal
+transform/target/
+transform/logs/
+transform/dbt_packages/
+logs/
+.user.yml
+.env
+.DS_Store
