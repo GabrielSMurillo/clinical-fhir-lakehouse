@@ -1,0 +1,26 @@
+name: clinical_fhir
+version: "1.0.0"
+config-version: 2
+profile: clinical_fhir
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+
+flags:
+  send_anonymous_usage_stats: false
+
+models:
+  clinical_fhir:
+    +materialized: table
+    bronze:
+      +schema: bronze
+    silver:
+      +schema: silver
+    gold:
+      +schema: gold
+
+seeds:
+  clinical_fhir:
+    +schema: silver

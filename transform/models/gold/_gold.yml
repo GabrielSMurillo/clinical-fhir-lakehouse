@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: gold_encounter_summary
+    description: One row per encounter. `summary_text` is the document used for search.
+    config:
+      contract: {enforced: true}
+    columns:
+      - {name: encounter_id, data_type: varchar, data_tests: [unique, not_null]}
+      - name: patient_id
+        data_type: varchar
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('gold_patient_summary'), field: patient_id}}
+      - {name: encounter_date, data_type: date, data_tests: [not_null]}
+      - {name: class_name, data_type: varchar, data_tests: [not_null]}
+      - {name: encounter_type, data_type: varchar, data_tests: [not_null]}
+      - {name: reason, data_type: varchar}
+      - {name: gender, data_type: varchar, data_tests: [not_null]}
+      - {name: age_at_encounter, data_type: integer, data_tests: [not_null]}
+      - {name: conditions, data_type: "varchar[]", data_tests: [not_null]}
+      - {name: medications, data_type: "varchar[]", data_tests: [not_null]}
+      - {name: key_labs, data_type: "varchar[]", data_tests: [not_null]}
+      - {name: summary_text, data_type: varchar, data_tests: [not_null]}
+
+  - name: gold_patient_summary
+    description: One row per patient with active conditions, active medications and latest HbA1c.
+    config:
+      contract: {enforced: true}
+    columns:
+      - {name: patient_id, data_type: varchar, data_tests: [unique, not_null]}
+      - {name: gender, data_type: varchar, data_tests: [not_null]}
+      - {name: birth_date, data_type: date, data_tests: [not_null]}
+      - {name: is_deceased, data_type: boolean, data_tests: [not_null]}
+      - {name: encounter_count, data_type: integer, data_tests: [not_null]}
+      - {name: emergency_count, data_type: integer, data_tests: [not_null]}
+      - {name: last_encounter_date, data_type: date}
+      - {name: active_conditions, data_type: "varchar[]", data_tests: [not_null]}
+      - {name: active_medications, data_type: "varchar[]", data_tests: [not_null]}
+      - {name: latest_hba1c_percent, data_type: double}

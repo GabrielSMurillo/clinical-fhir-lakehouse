@@ -1,0 +1,105 @@
+version: 2
+
+models:
+  - name: silver_patients
+    description: One row per patient, without direct identifiers.
+    columns:
+      - name: patient_id
+        data_tests: [unique, not_null]
+      - name: gender
+        data_tests:
+          - not_null
+          - accepted_values: {arguments: {values: [male, female, other, unknown]}}
+      - name: birth_date
+        data_tests: [not_null]
+
+  - name: silver_encounters
+    description: One row per encounter, with class and reason decoded.
+    columns:
+      - name: encounter_id
+        data_tests: [unique, not_null]
+      - name: patient_id
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('silver_patients'), field: patient_id}}
+      - name: class_name
+        description: Null means a class code the model does not map yet.
+        data_tests: [not_null]
+      - name: encounter_type
+        data_tests: [not_null]
+      - name: started_at
+        data_tests: [not_null]
+
+  - name: silver_conditions
+    description: One row per recorded condition or finding (SNOMED CT).
+    columns:
+      - name: condition_id
+        data_tests: [unique, not_null]
+      - name: patient_id
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('silver_patients'), field: patient_id}}
+      - name: encounter_id
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('silver_encounters'), field: encounter_id}}
+      - name: snomed_code
+        data_tests: [not_null]
+      - name: condition_name
+        data_tests: [not_null]
+      - name: clinical_status
+        data_tests:
+          - not_null
+          - accepted_values: {arguments: {values: [active, resolved]}}
+      - name: onset_at
+        data_tests: [not_null]
+
+  - name: silver_medications
+    description: One row per medication request (RxNorm), inline or referenced.
+    columns:
+      - name: medication_request_id
+        data_tests: [unique, not_null]
+      - name: patient_id
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('silver_patients'), field: patient_id}}
+      - name: encounter_id
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('silver_encounters'), field: encounter_id}}
+      - name: rxnorm_code
+        data_tests: [not_null]
+      - name: medication_name
+        data_tests: [not_null]
+      - name: status
+        data_tests:
+          - accepted_values: {arguments: {values: [active, completed, stopped]}}
+      - name: authored_at
+        data_tests: [not_null]
+
+  - name: silver_labs
+    description: One row per laboratory observation (LOINC).
+    columns:
+      - name: lab_id
+        data_tests: [unique, not_null]
+      - name: patient_id
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('silver_patients'), field: patient_id}}
+      - name: encounter_id
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('silver_encounters'), field: encounter_id}}
+      - name: loinc_code
+        data_tests: [not_null]
+      - name: measured_at
+        data_tests: [not_null]
+
+seeds:
+  - name: key_labs
+    description: Labs shown in the encounter summary, with a short display name.
+    config:
+      column_types: {loinc_code: varchar, short_name: varchar, sort_order: integer}
+    columns:
+      - name: loinc_code
+        data_tests: [unique, not_null]
