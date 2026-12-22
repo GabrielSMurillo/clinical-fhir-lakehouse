@@ -1,7 +1,7 @@
 DBT := uv run dbt
 DBT_ARGS := --project-dir transform --profiles-dir transform
 
-.PHONY: setup data build test lint all
+.PHONY: setup data build index serve test lint all
 
 setup:
 	uv sync
@@ -13,6 +13,12 @@ build: ## Build bronze, silver and gold, and run every dbt test
 	mkdir -p build
 	$(DBT) build $(DBT_ARGS)
 
+index: ## Embed gold.gold_encounter_summary and build the search index
+	uv run python -m search.index
+
+serve: ## Search API on http://127.0.0.1:8000/docs
+	uv run uvicorn search.api:app --port 8000
+
 test:
 	uv run pytest -q
 
@@ -20,4 +26,4 @@ lint:
 	uv run ruff check .
 	uv run ruff format --check .
 
-all: setup lint build test
+all: setup lint build index test
