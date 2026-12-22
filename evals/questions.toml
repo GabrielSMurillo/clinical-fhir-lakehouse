@@ -1,0 +1,208 @@
+# Each question has a SQL condition over gold.gold_encounter_summary that defines the correct encounters.
+# No LLM is involved. Two helper columns, defined in evals/run.py, keep the conditions short:
+#   topics  the recorded conditions plus the visit reason
+#   drugs   the ordered medications as one lowercase string
+#
+# keyword     uses the clinical term found in the record
+# paraphrase  uses everyday words instead of the clinical term
+# combined    adds a constraint on age, sex, year or visit class
+
+[[questions]]
+kind = "keyword"
+text = "gout"
+relevant = "list_contains(topics, 'Gout')"
+
+[[questions]]
+kind = "keyword"
+text = "osteoarthritis of the knee"
+relevant = "list_contains(topics, 'Osteoarthritis of knee')"
+
+[[questions]]
+kind = "keyword"
+text = "patient with atopic dermatitis"
+relevant = "list_contains(topics, 'Atopic dermatitis')"
+
+[[questions]]
+kind = "keyword"
+text = "seizure disorder"
+relevant = "list_contains(topics, 'Seizure disorder')"
+
+[[questions]]
+kind = "keyword"
+text = "acute pulmonary embolism"
+relevant = "list_contains(topics, 'Acute pulmonary embolism')"
+
+[[questions]]
+kind = "keyword"
+text = "mitral valve regurgitation"
+relevant = "list_contains(topics, 'Mitral valve regurgitation')"
+
+[[questions]]
+kind = "keyword"
+text = "fracture of clavicle"
+relevant = "list_contains(topics, 'Fracture of clavicle')"
+
+[[questions]]
+kind = "keyword"
+text = "whiplash injury to neck"
+relevant = "list_contains(topics, 'Whiplash injury to neck')"
+
+[[questions]]
+kind = "keyword"
+text = "contact dermatitis"
+relevant = "list_contains(topics, 'Contact dermatitis')"
+
+[[questions]]
+kind = "keyword"
+text = "warfarin prescription"
+relevant = "contains(drugs, 'warfarin')"
+
+[[questions]]
+kind = "keyword"
+text = "prasugrel"
+relevant = "contains(drugs, 'prasugrel')"
+
+[[questions]]
+kind = "keyword"
+text = "carbamazepine order"
+relevant = "contains(drugs, 'carbamazepine')"
+
+[[questions]]
+kind = "keyword"
+text = "baricitinib"
+relevant = "contains(drugs, 'baricitinib')"
+
+[[questions]]
+kind = "keyword"
+text = "losartan 50 mg"
+relevant = "contains(drugs, 'losartan')"
+
+[[questions]]
+kind = "paraphrase"
+text = "broken collarbone"
+relevant = "list_contains(topics, 'Fracture of clavicle')"
+
+[[questions]]
+kind = "paraphrase"
+text = "broken jaw"
+relevant = "list_contains(topics, 'Fracture of mandible')"
+
+[[questions]]
+kind = "paraphrase"
+text = "twisted ankle"
+relevant = "list_contains(topics, 'Sprain of ankle')"
+
+[[questions]]
+kind = "paraphrase"
+text = "blood clot in the lung"
+relevant = "list_contains(topics, 'Acute pulmonary embolism')"
+
+[[questions]]
+kind = "paraphrase"
+text = "stroke"
+relevant = "list_contains(topics, 'Cerebrovascular accident')"
+
+[[questions]]
+kind = "paraphrase"
+text = "dementia with memory loss"
+relevant = "list_contains(topics, 'Alzheimer''s disease')"
+
+[[questions]]
+kind = "paraphrase"
+text = "eczema"
+relevant = "list_contains(topics, 'Atopic dermatitis')"
+
+[[questions]]
+kind = "paraphrase"
+text = "someone who was shot"
+relevant = "list_contains(topics, 'Bullet wound') or list_contains(topics, 'Gunshot wound')"
+
+[[questions]]
+kind = "paraphrase"
+text = "panic attacks"
+relevant = "list_contains(topics, 'Severe anxiety (panic)')"
+
+[[questions]]
+kind = "paraphrase"
+text = "worn-out knee joint"
+relevant = "list_contains(topics, 'Osteoarthritis of knee')"
+
+[[questions]]
+kind = "paraphrase"
+text = "hay fever"
+relevant = "list_contains(topics, 'Seasonal allergic rhinitis')"
+
+[[questions]]
+kind = "paraphrase"
+text = "torn shoulder tendon"
+relevant = "list_contains(topics, 'Injury of tendon of the rotator cuff of shoulder')"
+
+[[questions]]
+kind = "paraphrase"
+text = "leaky heart valve"
+relevant = "list_contains(topics, 'Mitral valve regurgitation')"
+
+[[questions]]
+kind = "paraphrase"
+text = "curved spine in a teenager"
+relevant = "list_contains(topics, 'Adolescent idiopathic scoliosis')"
+
+[[questions]]
+kind = "paraphrase"
+text = "waiting for a new kidney"
+relevant = "list_contains(topics, 'Awaiting transplantation of kidney')"
+
+[[questions]]
+kind = "paraphrase"
+text = "blood poisoning"
+relevant = "list_contains(topics, 'Sepsis') or list_contains(topics, 'Sepsis caused by virus') or list_contains(topics, 'Septic shock')"
+
+[[questions]]
+kind = "combined"
+text = "emergency visit for a concussion in 2022"
+relevant = "class_name = 'Emergency' and list_contains(topics, 'Concussion injury of brain') and year(encounter_date) = 2022"
+
+[[questions]]
+kind = "combined"
+text = "emergency visit for asthma"
+relevant = "class_name = 'Emergency' and (contains(lower(reason), 'asthma') or contains(lower(encounter_type), 'asthma'))"
+
+[[questions]]
+kind = "combined"
+text = "baby under one year old with otitis media"
+relevant = "age_at_encounter < 1 and list_contains(topics, 'Otitis media')"
+
+[[questions]]
+kind = "combined"
+text = "man with a urinary tract infection in 2024"
+relevant = "gender = 'male' and (list_contains(topics, 'Acute infective cystitis') or list_contains(topics, 'Recurrent urinary tract infection')) and year(encounter_date) = 2024"
+
+[[questions]]
+kind = "combined"
+text = "acute bronchitis in 2021"
+relevant = "list_contains(topics, 'Acute bronchitis') and year(encounter_date) = 2021"
+
+[[questions]]
+kind = "combined"
+text = "woman with sleep apnea"
+relevant = "gender = 'female' and (list_contains(topics, 'Obstructive sleep apnea syndrome') or list_contains(topics, 'Sleep apnea'))"
+
+[[questions]]
+kind = "combined"
+text = "strep throat treated with penicillin in 2022"
+relevant = "list_contains(topics, 'Streptococcal sore throat') and contains(drugs, 'penicillin') and year(encounter_date) = 2022"
+
+[[questions]]
+kind = "combined"
+text = "inpatient admission for a heart attack"
+relevant = "class_name = 'Inpatient' and (list_contains(topics, 'Myocardial infarction') or list_contains(topics, 'Acute ST segment elevation myocardial infarction') or list_contains(topics, 'Acute non-ST segment elevation myocardial infarction'))"
+
+[[questions]]
+kind = "combined"
+text = "childhood asthma in 2021"
+relevant = "list_contains(topics, 'Childhood asthma') and year(encounter_date) = 2021"
+
+[[questions]]
+kind = "combined"
+text = "woman with ischemic heart disease in 2023"
+relevant = "gender = 'female' and list_contains(topics, 'Ischemic heart disease') and year(encounter_date) = 2023"
